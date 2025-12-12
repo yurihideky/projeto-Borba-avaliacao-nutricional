@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>NutriApp — Avaliação Nutricional</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <i class="fa-solid fa-leaf"></i>
+      <span>NutriApp</span>
+    </div>
+    <nav class="nav">
+      <a href="#cadastro"><i class="fa-solid fa-user"></i> Cadastro</a>
+      <a href="#antropometria"><i class="fa-solid fa-scale-balanced"></i> Antropometria</a>
+      <a href="#dieta"><i class="fa-solid fa-utensils"></i> Dieta</a>
+      <a href="#bioquimica"><i class="fa-solid fa-flask"></i> Bioquímica</a>
+      <a href="#historico"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a>
+      <a href="#config"><i class="fa-solid fa-gear"></i> Configurações</a>
+    </nav>
+  </aside>
+
+  <!-- Conteúdo -->
+  <main class="content">
+    <!-- Cadastro -->
+    <section id="cadastro" class="card">
+      <h1>Cadastro do paciente</h1>
+      <form id="form-cadastro" class="grid">
+        <div class="form-group"><label>Nome</label><input type="text" id="nome" required></div>
+        <div class="form-group"><label>Idade</label><input type="number" id="idade" required></div>
+        <div class="form-group"><label>Sexo</label>
+          <select id="sexo"><option value="masculino">Masculino</option><option value="feminino">Feminino</option></select>
+        </div>
+        <div class="form-group"><label>Peso (kg)</label><input type="number" id="peso" step="0.1" required></div>
+        <div class="form-group"><label>Altura (m)</label><input type="number" id="altura" step="0.01" required></div>
+        <div class="form-group"><label>Cintura (cm)</label><input type="number" id="cintura"></div>
+        <div class="form-group"><label>Quadril (cm)</label><input type="number" id="quadril"></div>
+        <div class="form-group"><label>Atividade física</label>
+          <select id="atividade"><option value="sedentario">Sedentário</option><option value="leve">Leve</option><option value="moderado">Moderado</option><option value="intenso">Intenso</option></select>
+        </div>
+        <div class="form-group full"><label>Observações clínicas</label><textarea id="observacoes"></textarea></div>
+      </form>
+      <div class="actions">
+        <button id="btn-calcular" class="btn"><i class="fa-solid fa-calculator"></i> Calcular antropometria</button>
+      </div>
+    </section>
+
+    <!-- Antropometria -->
+    <section id="antropometria" class="card">
+      <h1>Avaliação antropométrica</h1>
+      <div id="antropometria-result" class="result-grid">
+        <div class="result-item"><span class="label">IMC</span><span id="imc" class="value">—</span><span id="imc-class" class="badge">—</span></div>
+        <div class="result-item"><span class="label">RCQ</span><span id="rcq" class="value">—</span><span id="rcq-risco" class="badge">—</span></div>
+        <div class="result-item"><span class="label">TMB</span><span id="tmb" class="value">—</span></div>
+        <div class="result-item"><span class="label">Necessidade calórica</span><span id="kcal" class="value">—</span></div>
+      </div>
+    </section>
+
+    <!-- Dieta -->
+    <section id="dieta" class="card">
+      <h1>Avaliação dietética</h1>
+      <div class="grid">
+        <div class="form-group full">
+          <label for="registro-alimentar">Registro alimentar</label>
+          <textarea id="registro-alimentar" rows="5"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="frequencia">Frequência alimentar</label>
+          <select id="frequencia">
+            <option value="regular">Regular</option>
+            <option value="irregular">Irregular</option>
+            <option value="hiperpalatavel">Alta em ultraprocessados</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="preferencias">Preferências/restrições</label>
+          <input id="preferencias" type="text">
+        </div>
+      </div>
+    </section>
+
+    <!-- Bioquímica -->
+    <section id="bioquimica" class="card">
+      <h1>Avaliação bioquímica</h1>
+      <div class="grid">
+        <div class="form-group"><label for="glicemia">Glicemia</label><input type="number" id="glicemia"></div>
+        <div class="form-group"><label for="colesterol">Colesterol</label><input type="number" id="colesterol"></div>
+        <div class="form-group"><label for="triglicerideos">Triglicerídeos</label><input type="number" id="triglicerideos"></div>
+      </div>
+    </section>
+
+    <!-- Ações antes do histórico -->
+    <section class="card">
+      <div class="actions">
+        <button id="btn-salvar" class="btn primary">
+          <i class="fa-solid fa-save"></i> Salvar avaliação completa
+        </button>
+        <button id="btn-nova" class="btn">
+          <i class="fa-solid fa-plus"></i> Nova avaliação
+        </button>
+      </div>
+    </section>
+
+    <!-- Histórico -->
+    <section id="historico" class="card">
+      <h1>Histórico</h1>
+      <table id="tabela-historico">
+        <thead>
+          <tr>
+            <th>Data</th><th>Nome</th><th>IMC</th><th>Class.</th><th>RCQ</th>
+            <th>TMB</th><th>Kcal</th><th>Glicemia</th><th>Colesterol</th>
+            <th>Triglicerídeos</th><th>Dieta</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="actions">
+        <button id="btn-limpar-historico" class="btn danger"><i class="fa-solid fa-trash"></i> Limpar histórico</button>
+        <button id="btn-exportar" class="btn"><i class="fa-solid fa-file-export"></i> Exportar JSON</button>
+      </div>
+    </section>
+
+    <!-- Configurações -->
+    <section id="config" class="card">
+      <h1>Configurações</h1>
+      <button id="toggle-tema" class="btn"><i class="fa-solid fa-moon"></i> Alternar tema</button>
+      <input type="range" id="font-size" min="14" max="18" value="16">
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
